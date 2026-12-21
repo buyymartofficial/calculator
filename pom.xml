@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -16,12 +17,19 @@
     <name>calculator</name>
     <url>http://maven.apache.org</url>
 
-    <!-- Java and SonarQube Configuration -->
+    <!-- Java, Spring Boot and SonarQube Configuration -->
 
     <properties>
+
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Spring Boot Version -->
+
+        <spring-boot.version>2.7.18</spring-boot.version>
+
+        <!-- SonarQube Configuration -->
 
         <sonar.projectKey>calculator</sonar.projectKey>
         <sonar.projectName>Calculator</sonar.projectName>
@@ -29,13 +37,32 @@
         <sonar.coverage.jacoco.xmlReportPaths>
             target/site/jacoco/jacoco.xml
         </sonar.coverage.jacoco.xmlReportPaths>
+
     </properties>
+
+    <!-- Spring Boot Dependency Management -->
+
+    <dependencyManagement>
+
+        <dependencies>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+        </dependencies>
+
+    </dependencyManagement>
 
     <!-- Project Dependencies -->
 
     <dependencies>
 
-        <!-- JUnit Testing -->
+        <!-- 1. JUnit Testing -->
 
         <dependency>
             <groupId>junit</groupId>
@@ -44,12 +71,41 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Log4j Logging -->
+        <!-- 2. Log4j Logging -->
 
         <dependency>
             <groupId>log4j</groupId>
             <artifactId>log4j</artifactId>
             <version>1.2.17</version>
+        </dependency>
+
+        <!-- 3. Spring Boot Web -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 4. External Tomcat Server -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 5. Spring Boot Actuator -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 6. Micrometer Prometheus Registry -->
+
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
         </dependency>
 
     </dependencies>
@@ -73,9 +129,11 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
+
                 <configuration>
                     <release>8</release>
                 </configuration>
+
             </plugin>
 
             <!-- 2. Maven Surefire Plugin -->
@@ -97,20 +155,25 @@
 
                     <execution>
                         <id>prepare-agent</id>
+
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
+
                     </execution>
 
                     <execution>
                         <id>generate-report</id>
                         <phase>test</phase>
+
                         <goals>
                             <goal>report</goal>
                         </goals>
+
                     </execution>
 
                 </executions>
+
             </plugin>
 
             <!-- 4. SonarQube Maven Scanner Plugin -->
@@ -129,6 +192,7 @@
                 <version>2.5.1</version>
 
                 <executions>
+
                     <execution>
                         <id>copy-dependencies</id>
                         <phase>package</phase>
@@ -142,8 +206,11 @@
                                 ${project.build.directory}/lib/
                             </outputDirectory>
                         </configuration>
+
                     </execution>
+
                 </executions>
+
             </plugin>
 
             <!-- 6. Maven JAR Plugin -->
@@ -154,14 +221,19 @@
                 <version>2.5</version>
 
                 <configuration>
+
                     <archive>
+
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib/</classpathPrefix>
                             <mainClass>com.App</mainClass>
                         </manifest>
+
                     </archive>
+
                 </configuration>
+
             </plugin>
 
             <!-- 7. Maven Assembly Plugin -->
@@ -172,18 +244,25 @@
                 <version>2.5</version>
 
                 <configuration>
+
                     <archive>
+
                         <manifest>
                             <mainClass>com.App</mainClass>
                         </manifest>
+
                     </archive>
 
                     <descriptorRefs>
-                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                        <descriptorRef>
+                            jar-with-dependencies
+                        </descriptorRef>
                     </descriptorRefs>
+
                 </configuration>
 
                 <executions>
+
                     <execution>
                         <id>assemble-all</id>
                         <phase>package</phase>
@@ -191,8 +270,11 @@
                         <goals>
                             <goal>single</goal>
                         </goals>
+
                     </execution>
+
                 </executions>
+
             </plugin>
 
             <!-- 8. Maven WAR Plugin - Tomcat Deployment -->
@@ -205,6 +287,7 @@
                 <configuration>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                 </configuration>
+
             </plugin>
 
         </plugins>
