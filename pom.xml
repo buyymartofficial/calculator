@@ -27,7 +27,7 @@
 
         <!-- Spring Boot Version -->
 
-        <spring-boot.version>2.7.18</spring-boot.version>
+         <spring-boot.version>3.5.0</spring-boot.version>
 
         <!-- SonarQube Configuration -->
 
@@ -56,9 +56,12 @@
 
          <!-- Spring Boot Web -->
 <dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
-</dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-dependencies</artifactId>
+            <version>${spring-boot.version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
 
 <!-- Spring Boot Actuator -->
 <dependency>
