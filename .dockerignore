@@ -1,0 +1,8 @@
+.git
+.github
+.idea
+.vscode
+src
+*.log
+target/*
+!target/calculator-1.0-SNAPSHOT.war
