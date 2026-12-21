@@ -21,13 +21,16 @@
 
     <properties>
 
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
+        <!-- Java Configuration -->
+
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Spring Boot Version -->
 
-         <spring-boot.version>3.5.0</spring-boot.version>
+        <spring-boot.version>3.5.0</spring-boot.version>
 
         <!-- SonarQube Configuration -->
 
@@ -54,34 +57,6 @@
                 <scope>import</scope>
             </dependency>
 
-         <!-- Spring Boot Web -->
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-dependencies</artifactId>
-            <version>${spring-boot.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-        </dependency>
-
-<!-- Spring Boot Actuator -->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-actuator</artifactId>
-</dependency>
-
-<!-- Prometheus Metrics -->
-<dependency>
-    <groupId>io.micrometer</groupId>
-    <artifactId>micrometer-registry-prometheus</artifactId>
-</dependency>
-
-<!-- External Tomcat Deployment -->
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-tomcat</artifactId>
-    <scope>provided</scope>
-</dependency>
-
         </dependencies>
 
     </dependencyManagement>
@@ -95,26 +70,18 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.11</version>
+            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
 
-        <!-- 2. Log4j Logging -->
-
-        <dependency>
-            <groupId>log4j</groupId>
-            <artifactId>log4j</artifactId>
-            <version>1.2.17</version>
-        </dependency>
-
-        <!-- 3. Spring Boot Web -->
+        <!-- 2. Spring Boot Web -->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- 4. External Tomcat Server -->
+        <!-- 3. External Tomcat Server -->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -122,14 +89,14 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- 5. Spring Boot Actuator -->
+        <!-- 4. Spring Boot Actuator -->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- 6. Micrometer Prometheus Registry -->
+        <!-- 5. Micrometer Prometheus Registry -->
 
         <dependency>
             <groupId>io.micrometer</groupId>
@@ -142,11 +109,19 @@
 
     <build>
 
+        <!-- WAR Artifact Name -->
+
+        <finalName>${project.artifactId}-${project.version}</finalName>
+
+        <!-- Application Resources -->
+
         <resources>
+
             <resource>
-                <filtering>true</filtering>
+                <filtering>false</filtering>
                 <directory>src/main/resources</directory>
             </resource>
+
         </resources>
 
         <plugins>
@@ -159,7 +134,7 @@
                 <version>3.13.0</version>
 
                 <configuration>
-                    <release>8</release>
+                    <release>${java.version}</release>
                 </configuration>
 
             </plugin>
@@ -212,100 +187,7 @@
                 <version>5.1.0.4751</version>
             </plugin>
 
-            <!-- 5. Maven Dependency Plugin -->
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <version>2.5.1</version>
-
-                <executions>
-
-                    <execution>
-                        <id>copy-dependencies</id>
-                        <phase>package</phase>
-
-                        <goals>
-                            <goal>copy-dependencies</goal>
-                        </goals>
-
-                        <configuration>
-                            <outputDirectory>
-                                ${project.build.directory}/lib/
-                            </outputDirectory>
-                        </configuration>
-
-                    </execution>
-
-                </executions>
-
-            </plugin>
-
-            <!-- 6. Maven JAR Plugin -->
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>2.5</version>
-
-                <configuration>
-
-                    <archive>
-
-                        <manifest>
-                            <addClasspath>true</addClasspath>
-                            <classpathPrefix>lib/</classpathPrefix>
-                            <mainClass>com.App</mainClass>
-                        </manifest>
-
-                    </archive>
-
-                </configuration>
-
-            </plugin>
-
-            <!-- 7. Maven Assembly Plugin -->
-
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-assembly-plugin</artifactId>
-                <version>2.5</version>
-
-                <configuration>
-
-                    <archive>
-
-                        <manifest>
-                            <mainClass>com.App</mainClass>
-                        </manifest>
-
-                    </archive>
-
-                    <descriptorRefs>
-                        <descriptorRef>
-                            jar-with-dependencies
-                        </descriptorRef>
-                    </descriptorRefs>
-
-                </configuration>
-
-                <executions>
-
-                    <execution>
-                        <id>assemble-all</id>
-                        <phase>package</phase>
-
-                        <goals>
-                            <goal>single</goal>
-                        </goals>
-
-                    </execution>
-
-                </executions>
-
-            </plugin>
-
-            <!-- 8. Maven WAR Plugin - Tomcat Deployment -->
+            <!-- 5. Maven WAR Plugin -->
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
