@@ -74,14 +74,23 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- 2. Spring Boot Web -->
+        <!-- 2. Legacy Log4j Logging -->
+        <!-- Required by existing App.java -->
+
+        <dependency>
+            <groupId>log4j</groupId>
+            <artifactId>log4j</artifactId>
+            <version>1.2.17</version>
+        </dependency>
+
+        <!-- 3. Spring Boot Web -->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- 3. External Tomcat Server -->
+        <!-- 4. External Tomcat Server -->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -89,14 +98,14 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- 4. Spring Boot Actuator -->
+        <!-- 5. Spring Boot Actuator -->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- 5. Micrometer Prometheus Registry -->
+        <!-- 6. Micrometer Prometheus Registry -->
 
         <dependency>
             <groupId>io.micrometer</groupId>
